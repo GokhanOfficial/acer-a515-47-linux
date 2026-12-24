@@ -13,7 +13,9 @@ With both installed, the KDE power profile switch also selects the fan mode:
 |---|---|---|
 | Power Save | silent (`quiet`) | off |
 | Balanced | normal (`balanced`) | off |
-| Performance | performance (`performance`), [runs hotter](acer-wmi-fanmode#measurements) | on |
+| Performance | normal (`balanced`) | on |
+
+The firmware also has a performance fan mode. The profiles leave it out because it lets the CPU [run hotter](acer-wmi-fanmode#measurements).
 
 ## What works without this repository
 

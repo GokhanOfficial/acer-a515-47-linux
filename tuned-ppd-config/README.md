@@ -18,7 +18,7 @@ sudo systemctl restart tuned tuned-ppd
 | | Power Save | Balanced | Performance |
 |---|---|---|---|
 | TuneD profile | `powersave-modified` | `balanced-modified` | `throughput-performance-modified` |
-| Platform profile (fan mode) | `quiet` | `balanced` | `performance` |
+| Platform profile (fan mode) | `quiet` | `balanced` | `balanced` |
 | CPU governor | `powersave` | `powersave` | `performance` |
 | Energy preference (EPP) | `power` | `balance_performance` | `performance` |
 | CPU boost | off | off | on |
@@ -44,7 +44,8 @@ echo quiet | sudo tee /sys/firmware/acpi/platform_profile
 - `script.sh` in each profile is not used by default. It sets the iGPU level directly and is kept as a fallback in case
   `dpm_perf_level` stops working. To enable it, uncomment the `[script]` lines at the end of `tuned.conf`. It expects the
   iGPU to be `card1`.
-- `radeon_powersave` has no effect with the `amdgpu` driver, `dpm_perf_level` does the job.
+- `radeon_powersave` is only for the old `radeon` driver and has no effect with `amdgpu`. `dpm_perf_level` does the job here.
 - KDE usually manages the panel power saving itself. TuneD then logs `Device or resource busy` and leaves the value alone.
-- The `performance` platform profile lets the CPU run hotter, see [`acer-wmi-fanmode`](../acer-wmi-fanmode#measurements).
-  To keep the normal fan mode in Performance, set `platform_profile = balanced` in `throughput-performance-modified/tuned.conf`.
+- Performance uses the normal fan mode on purpose. The `performance` platform profile lets the CPU run hotter, see
+  [`acer-wmi-fanmode`](../acer-wmi-fanmode#measurements). To use it, set `platform_profile = performance` in
+  `throughput-performance-modified/tuned.conf`.

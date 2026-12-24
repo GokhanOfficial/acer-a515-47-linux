@@ -1,0 +1,25 @@
+# Maintainer: GokhanOfficial
+
+_name=acer-wmi-fanmode
+pkgname="${_name}-dkms"
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Kernel module for the fan mode of Acer laptops (Quick Access Silent Mode) as a platform profile"
+arch=('any')
+url="https://github.com/GokhanOfficial/acer-a515-47-linux"
+license=('GPL-2.0-or-later')
+groups=('acer-wmi')
+depends=('dkms')
+optdepends=('tuned-ppd: switch the fan mode with the desktop power profile'
+            'power-profiles-daemon: switch the fan mode with the desktop power profile')
+source=("${_name}.c" 'Makefile' 'dkms.conf')
+sha256sums=('b4a68c16ad8cf71bf1cc9a70322b55965c014ab082fa90cf6733f4748431b080'
+            '744b2a6ed3da03fe34e2acf270c5d017789ae7a5593f63b56a59825d04f34a33'
+            '3703b78a6ebf2d414e4858b8652711b3731042e94606da92f91bbbf74a171b96')
+
+package() {
+  install -Dm644 "${_name}.c" Makefile dkms.conf -t "${pkgdir}/usr/src/${_name}-${pkgver}/"
+  sed -i "s/^PACKAGE_VERSION=.*/PACKAGE_VERSION=\"${pkgver}\"/" "${pkgdir}/usr/src/${_name}-${pkgver}/dkms.conf"
+
+  echo "${_name}" | install -Dm644 /dev/stdin "${pkgdir}/usr/lib/modules-load.d/${_name}.conf"
+}

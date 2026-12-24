@@ -13,6 +13,20 @@ Loading the module does not change the active mode.
 
 ## Install
 
+### Arch Linux, CachyOS
+
+Install the headers of your kernel first, for example `linux-cachyos-headers`. Then build the package from this folder:
+
+```
+cd acer-wmi-fanmode
+makepkg -si
+sudo modprobe acer-wmi-fanmode
+```
+
+DKMS rebuilds the module on every kernel update, and it loads automatically at boot.
+
+### Other distributions
+
 Needs DKMS and the headers of your kernel (6.14 or newer).
 
 ```
@@ -20,8 +34,6 @@ sudo cp -r acer-wmi-fanmode /usr/src/acer-wmi-fanmode-0.1.0
 sudo dkms install acer-wmi-fanmode/0.1.0
 sudo modprobe acer-wmi-fanmode
 ```
-
-It loads automatically from the next boot on.
 
 ## Use
 
@@ -34,6 +46,8 @@ echo quiet | sudo tee /sys/firmware/acpi/platform_profile
 Power Profiles Daemon and TuneD use this file on their own, no extra setup needed.
 
 ## Remove
+
+On Arch Linux: `sudo pacman -R acer-wmi-fanmode-dkms`. If installed by hand:
 
 ```
 sudo modprobe -r acer-wmi-fanmode
@@ -70,6 +84,7 @@ Power and temperature are averages of the last 20 seconds. The laptop does not r
 | `performance` | 98 °C after 3 seconds, test stopped there | 35 W | not measured |
 
 `balanced` and `quiet` hold the CPU at 92 °C, `performance` allows more.
+The fan still stops at idle with the module in use.
 
 [acer-wmi-ext](https://github.com/Lumpiasty/acer-wmi-ext) found the same function on the Swift Go 14.
 
