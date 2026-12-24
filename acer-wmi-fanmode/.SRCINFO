@@ -1,0 +1,19 @@
+pkgbase = acer-wmi-fanmode-dkms
+	pkgdesc = Kernel module for the fan mode of Acer laptops (Quick Access Silent Mode) as a platform profile
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/GokhanOfficial/acer-a515-47-linux
+	arch = any
+	groups = acer-wmi
+	license = GPL-2.0-or-later
+	depends = dkms
+	optdepends = tuned-ppd: switch the fan mode with the desktop power profile
+	optdepends = power-profiles-daemon: switch the fan mode with the desktop power profile
+	source = acer-wmi-fanmode.c
+	source = Makefile
+	source = dkms.conf
+	sha256sums = b4a68c16ad8cf71bf1cc9a70322b55965c014ab082fa90cf6733f4748431b080
+	sha256sums = 744b2a6ed3da03fe34e2acf270c5d017789ae7a5593f63b56a59825d04f34a33
+	sha256sums = 3703b78a6ebf2d414e4858b8652711b3731042e94606da92f91bbbf74a171b96
+
+pkgname = acer-wmi-fanmode-dkms
