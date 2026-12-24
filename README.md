@@ -1,47 +1,21 @@
-My Repository for Linux Experience (Acer Aspire A515-47)
+# Acer Aspire A515-47 on Linux
 
-# My Bash/Python Scripts
-bmp_to_jpg.py: Converts all .bmp files to .jpg files. Move original photos to "Original" folder.
-png_to_jpg.py: Converts all .png files to .jpg files. Move original photos to "Original" folder.
-check_mp3_mp4_integrity.py: Checks all .mp3 and .mp4 files integrity with ffmpeg and ask for deleting broken files.
-photo_check.py: Check all .jpg and .bmp files for integrity errors. Ask for deleting broken files.
-jpg_compress.py: Compress .jpg files with selected compression ratio.
-remove_space_after_folder_names.sh: Removes space chracter after folder and file names. There is space chracters because rclone Google Drive downloading.
+Fan mode driver and power profiles for the Acer Aspire A515-47 (AMD Ryzen 5 5625U), used on CachyOS with KDE Plasma.
 
-# Tuned-PPD Config
-Need to install "tuned-ppd" package and copy this folders to "/etc/tuned/profiles/"
-Also need to edit "/etc/tuned/ppd.conf" for control with KDE Power Schemes.
+| Folder | What it is |
+|---|---|
+| [`acer-wmi-fanmode`](acer-wmi-fanmode) | Kernel module for the fan mode setting of Acer Quick Access (normal, silent, performance) |
+| [`tuned-ppd-config`](tuned-ppd-config) | TuneD profiles behind the KDE power profile switch |
 
-Powersave
-- ACPI Platform Profile: powersave
-- CPU Governor: powersave
-- EPP Preference: power
-- Panel Saving: 1
-- Turbo Boost: Off
-- CPU Limited: No (2300 MHz)
-- iGPU Limited: Yes (200 MHz)
-- ALPM: min_power
+With both installed, the KDE power profile switch also selects the fan mode:
 
-Balanced
-- ACPI Platform Profile: balanced
-- CPU Governor: powersave
-- EPP Preference: balance-performance
-- Panel Saving: 0
-- Turbo Boost: Off
-- CPU Limited: No (2300 MHz)
-- iGPU Limited: No (1800 MHz)
-- ALPM: medium_power
+| KDE power profile | Fan mode | CPU boost |
+|---|---|---|
+| Power Save | silent (`quiet`) | off |
+| Balanced | normal (`balanced`) | off |
+| Performance | performance (`performance`), [runs hotter](acer-wmi-fanmode#measurements) | on |
 
-Performance
-- ACPI Platform Profile: performance
-- CPU Governor: performance
-- EPP Preference: performance
-- Panel Saving: 0
-- Turbo Boost: On
-- CPU Limited: No (4300 MHz)
-- iGPU Limited: No (1800 MHz)
-- APLM: max_performance
+## What works without this repository
 
-# Quanta-HD-User-Facing-0x0408-0x4035_linux
-This is a clone from this repository:
-https://github.com/fus0g/Quanta-HD-User-Facing-0x0408-0x4035_linux
+- **Webcam** (Quanta `0408:4033`): works with the kernel's own `uvcvideo` driver, no extra module needed.
+- **80% charge limit and battery calibration**: [acer-wmi-battery](https://github.com/frederik-h/acer-wmi-battery), on Arch and CachyOS available as `acer-wmi-battery-dkms`.
